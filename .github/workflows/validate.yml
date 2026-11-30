@@ -20,4 +20,5 @@ jobs:
             python3 -m json.tool "$f" > /dev/null || { echo "invalid JSON: $f"; exit 1; }
           done
       - name: MCP endpoint is the public HTTPS server
-        run: grep -q '"url": "https://api.aeoapi.dev/mcp"' server.json
+        run: |
+          grep -q '"url": "https://api.aeoapi.dev/mcp"' server.json
