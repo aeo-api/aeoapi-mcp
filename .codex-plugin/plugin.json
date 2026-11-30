@@ -1,0 +1,32 @@
+{
+  "name": "aeoapi",
+  "version": "0.1.0",
+  "description": "Read brand mentions, citations, prompts and account usage with the hosted AEO API MCP server.",
+  "author": {
+    "name": "AEO API"
+  },
+  "homepage": "https://aeoapi.dev",
+  "repository": "https://github.com/aeo-api/aeoapi-mcp",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "aeo",
+    "ai-search",
+    "brand-visibility"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json",
+  "interface": {
+    "displayName": "AEO API",
+    "shortDescription": "Read brand visibility and citations",
+    "longDescription": "Read brand mentions, citations, prompts and account usage with the hosted AEO API MCP server.",
+    "category": "Productivity",
+    "capabilities": [
+      "Read"
+    ],
+    "websiteURL": "https://aeoapi.dev",
+    "logo": "./logo.png",
+    "composerIcon": "./logo.png",
+    "defaultPrompt": "Read my account plan and usage."
+  }
+}

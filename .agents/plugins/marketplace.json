@@ -1,0 +1,20 @@
+{
+  "name": "aeoapi",
+  "interface": {
+    "displayName": "AEO API"
+  },
+  "plugins": [
+    {
+      "name": "aeoapi",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

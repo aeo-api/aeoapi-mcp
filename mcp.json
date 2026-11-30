@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "aeoapi": {
+      "url": "https://api.aeoapi.dev/mcp",
+      "bearer_token_env_var": "AEO_API_KEY"
+    }
+  }
+}

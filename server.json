@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.aeoapi/mcp",
+  "title": "AEO API MCP",
+  "description": "Read brand mentions, citations, prompts and account usage with the hosted AEO API MCP server.",
+  "version": "0.1.0",
+  "websiteUrl": "https://aeoapi.dev",
+  "repository": {
+    "url": "https://github.com/aeo-api/aeoapi-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.aeoapi.dev/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Enter Bearer followed by a space and your AEO API key.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

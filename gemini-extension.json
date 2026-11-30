@@ -1,0 +1,13 @@
+{
+  "name": "aeoapi",
+  "version": "0.1.0",
+  "description": "Read brand mentions, citations, prompts and account usage with the hosted AEO API MCP server.",
+  "mcpServers": {
+    "aeoapi": {
+      "httpUrl": "https://api.aeoapi.dev/mcp",
+      "headers": {
+        "Authorization": "Bearer ${AEO_API_KEY}"
+      }
+    }
+  }
+}

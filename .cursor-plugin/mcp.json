@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "aeoapi": {
+      "url": "https://api.aeoapi.dev/mcp",
+      "headers": {
+        "Authorization": "Bearer ${env:AEO_API_KEY}"
+      }
+    }
+  }
+}
