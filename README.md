@@ -24,7 +24,7 @@ AEO API measures how often brands appear in AI search answers and which sources 
 
 ## What this MCP server is
 
-The hosted Model Context Protocol (MCP) server lets your client read AEO API data using named tools. Its catalog contains 61 read-only tools. The tools on your connection depend on your plan, role, key permissions and enabled features.
+The hosted Model Context Protocol (MCP) server lets your client read and update AEO API data using named tools. Its catalog contains 4 documentation tools, 57 data tools and, for keys with write permissions, up to 115 write tools. Every write tool shows a preview first and changes nothing until you send `confirm: true`. The tools on your connection depend on your plan, role, key permissions and enabled features.
 
 ## Find the server
 
