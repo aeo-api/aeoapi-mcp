@@ -16,8 +16,8 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Enter Bearer followed by a space and your AEO API key.",
-          "isRequired": true,
+          "description": "For API key access, enter Bearer followed by a space and your key. Omit this header for a free public audit.",
+          "isRequired": false,
           "isSecret": true
         }
       ]
