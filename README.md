@@ -7,7 +7,7 @@
 
 <h1 align="center">AEO API MCP</h1>
 
-<p align="center">Read brand mentions, citations and usage from your MCP client.</p>
+<p align="center">Run a free website audit or connect your account to check brand mentions, citations and usage.</p>
 
 <p align="center">
   <a href="https://aeoapi.dev">Website</a> ·
@@ -24,11 +24,21 @@ AEO API measures how often brands appear in AI search answers and which sources 
 
 ## What this MCP server is
 
-The hosted Model Context Protocol (MCP) server lets your client read and update AEO API data using named tools. Its catalog contains 4 documentation tools, 57 data tools and, for keys with write permissions, up to 115 write tools. Every write tool shows a preview first and changes nothing until you send `confirm: true`. The tools on your connection depend on your plan, role, key permissions and enabled features.
+The hosted Model Context Protocol (MCP) server gives every client 2 free public audit tools. With an account, you can also use 4 documentation tools and up to 57 data tools. A key with write access can use up to 115 write tools. OAuth sign-in supports up to 83. Account tools depend on your plan, role, permissions and enabled features. To preview an account change, send `confirm: false`. Send `confirm: true` to apply it.
 
 ## Find the server
 
-Connect directly to `https://api.aeoapi.dev/mcp` using Streamable HTTP. The [registry manifest](server.json) describes the endpoint and the required header.
+Connect to `https://api.aeoapi.dev/mcp` using Streamable HTTP. Choose how to connect based on what you want to do.
+
+| Access | How to connect |
+| --- | --- |
+| Free public audit | Enter the URL and leave authentication off. You can use `start_public_audit` and `get_public_audit` without an account or key. |
+| Account with OAuth | In a client such as ChatGPT or Claude, add the URL and choose OAuth. Your client opens the AEO API sign-in page. Sign in, review the permissions and choose **Allow**. |
+| Account with an API key | Set `Authorization: Bearer <key>` in your client’s local settings. For the key examples that use an environment variable, make `AEO_API_KEY` available to the client. |
+
+For account tools, use an activated Analyzer or Optimizer account with hosted MCP access. OAuth gives you the same tools as a key with the same permissions except for the 32 tools listed under [OAuth connections](TOOLS.md#oauth-connections). These include tools that delete, archive, cancel or revoke, create report share links, import data or change many records at once.
+
+OAuth clients can register automatically using dynamic client registration. See the [protected resource metadata](https://api.aeoapi.dev/.well-known/oauth-protected-resource/mcp) and [authorization server metadata](https://api.aeoapi.dev/.well-known/oauth-authorization-server).
 
 ## What you can do with it
 
@@ -48,13 +58,26 @@ See the [complete tool list and required arguments](TOOLS.md).
 - “Compare the October and September reports for this brand.”
 - “Which pages were cited in answers that left out my brand?”
 
-## What you need
+## Free public audit
 
-Use an activated Analyzer or Optimizer account with hosted MCP access and a scoped API key. Your client must support Streamable HTTP and custom headers. Supply `Authorization: Bearer <API key>` through its local secret settings. For the environment-based examples below, make `AEO_API_KEY` available to the client process. [Get started with AEO API](https://aeoapi.dev/docs/getting-started).
+In a client that uses `.mcp.json`, this entry connects without a key.
+
+```json
+{
+  "mcpServers": {
+    "aeoapi": {
+      "type": "http",
+      "url": "https://api.aeoapi.dev/mcp"
+    }
+  }
+}
+```
+
+Call `start_public_audit` with a public domain such as `example.com`. Keep the returned `id` and `access_token`. Pass both to `get_public_audit` to check progress and read the report. Public audits use no account credits. See [Free public audit](TOOLS.md#free-public-audit) for limits and report expiry.
 
 ## Setup
 
-After connecting, list the available tools. With the `account:read` permission, call `get_account` with `{}` and read the overview in `structuredContent.data`.
+After connecting, use `tools/list` to see your available tools. With the `account:read` permission, call `get_account` with `{}` and read the overview in `structuredContent.data`.
 
 ### Codex
 
@@ -86,7 +109,7 @@ Merge this entry into the project’s `.mcp.json`. Claude Code reads the header 
 
 ### Claude Desktop
 
-Use a connector that accepts a custom Authorization header. If your Desktop connector only takes a URL, follow the Claude Code setup above to supply the key.
+Add the hosted URL as a custom connector and choose OAuth for account access. Sign in to AEO API and choose **Allow**.
 
 ### Cursor
 
@@ -94,7 +117,7 @@ Merge the [Cursor configuration](.cursor-plugin/mcp.json) into your local `~/.cu
 
 ### Windsurf
 
-In Cascade’s MCP settings, add a remote entry under `mcpServers`. Set `serverUrl` to `https://api.aeoapi.dev/mcp` and set the `Authorization` header in the local settings to `Bearer`, a space and your key.
+To use an API key in Cascade’s MCP settings, add a remote entry under `mcpServers`. Set `serverUrl` to `https://api.aeoapi.dev/mcp` and set the `Authorization` header in the local settings to `Bearer`, a space and your key.
 
 ### Gemini CLI
 
@@ -124,7 +147,7 @@ Add this server to your MCP configuration. Start VS Code with access to `AEO_API
 
 ### Any other client
 
-Select Streamable HTTP, enter the hosted URL and configure the Bearer header. Use your client’s tool discovery command to see what the key can read.
+Select Streamable HTTP and enter the hosted URL. Leave authentication off for a free audit, or use OAuth or a Bearer key for account tools. List the tools to see what your connection can use.
 
 ## Rate limits
 
@@ -134,14 +157,14 @@ If a request returns HTTP 429, wait for the interval in `Retry-After` when suppl
 
 - Use `list_brands` to find the brand ID before asking for a brand-specific report.
 - For period comparisons, use the same brand, sources and date range length.
-- Creating brands, starting runs and editing drafts use the [REST API](https://aeoapi.dev/docs/api-reference).
+- To create a brand, start a run or edit a draft, check which write tools your connection offers.
 
 ## Troubleshooting
 
 | What you see | What to check |
 | --- | --- |
-| 401 | Confirm the client can read the key and sends the full Bearer header. |
-| 403 or a missing tool | Check your key permissions, account plan and access to the brand. |
+| 401 | For account tools, sign in again or check that the client sends the full Bearer header with your key. |
+| 403 or a missing tool | Check your connection permissions, account plan and access to the brand. |
 | 405 in a browser | Use an MCP client with Streamable HTTP to connect to the endpoint. |
 | Empty report | Confirm the brand ID and period. An empty report can mean there were no recorded answers. |
 

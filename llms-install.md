@@ -1,8 +1,12 @@
 # Connect AEO API in Cline
 
-Open MCP Servers and add a remote server named `aeoapi`. Choose Streamable HTTP and enter `https://api.aeoapi.dev/mcp`. In the local server settings, set the `Authorization` header to `Bearer`, one space and your API key.
+Open MCP Servers and add a remote server named `aeoapi`. Choose Streamable HTTP and enter `https://api.aeoapi.dev/mcp`.
 
-If you edit the client configuration directly, merge this entry into the local settings and replace the placeholder there.
+- For a free public audit, leave authentication off. List the tools, call `start_public_audit` with a domain, then use the returned ID and token with `get_public_audit`. See the [audit limits](TOOLS.md#free-public-audit).
+- For account tools in a client that supports OAuth, choose OAuth. Your client opens the AEO API sign-in page. Sign in, review the permissions and choose **Allow**.
+- To connect with an API key, set the `Authorization` header to `Bearer`, one space and your key.
+
+For the API key option, merge this entry into your local settings and replace the placeholder there.
 
 ```json
 {
@@ -18,4 +22,4 @@ If you edit the client configuration directly, merge this entry into the local s
 }
 ```
 
-Connect and list tools. With an `account:read` key, call `get_account` without arguments and read `structuredContent.data`.
+Connect and list tools. With the `account:read` permission, call `get_account` without arguments and read `structuredContent.data`.

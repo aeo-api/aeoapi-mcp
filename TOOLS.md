@@ -1,6 +1,37 @@
 # Hosted tools
 
-The catalog contains 4 documentation tools, 57 data tools and up to 115 write tools. A key with only read permissions sees no write tools. Use `tools/list` on your connection for the available tools, optional filters and exact input types.
+Use `tools/list` to see the tools on your connection, their required fields and optional filters.
+
+## Free public audit
+
+Without an account or key, you see exactly these two tools. Both are also available with OAuth or an API key. They use no account credits.
+
+| Tool | Required fields | What you get |
+| --- | --- | --- |
+| `start_public_audit` | `domain` (a public website domain, such as `example.com`) | The audit status, `id`, `access_token` and `poll_after_seconds`. Keep the ID and token together. |
+| `get_public_audit` | `id` and `access_token` from the start call | The current status and, when the status is `completed`, the report in `structuredContent.data.report`. |
+
+- Each internet address can start 3 new audits per rolling hour. IPv6 addresses on the same /64 network share this limit.
+- If a domain has a completed report from the last 30 days, you get the saved report for free, even when a limit blocks new audits.
+- The website, API and MCP share a daily cap on new paid audits.
+- Anyone with the ID and token can read the report for 24 hours from submission. Wait at least 3 seconds between reads with the same token. Follow the delay in `poll_after_seconds`.
+
+## OAuth connections
+
+OAuth connections have the same tools as API keys with the same permissions, except for the 32 write tools below. These include tools that delete, archive, cancel or revoke, create report share links, import data or change many records at once.
+
+| Action | Tools unavailable with OAuth |
+| --- | --- |
+| Archive, cancel or delete | `archive_draft`, `archive_prompt`, `cancel_audit`, `cancel_collection`, `cancel_managed_run`, `delete_topic`, `request_prompt_deletion` |
+| Share reports | `create_report_share_link`, `revoke_report_share_link` |
+| Import or update groups of records | `estimate_managed_batch`, `import_prompts`, `ingest_attribution`, `review_competitor_suggestions`, `save_prompt_set`, `start_managed_batch`, `update_prompt_batch` |
+| Save evidence | `save_access_logs_evidence`, `save_accuracy_facts_evidence`, `save_keyword_dataset_evidence`, `save_prepublish_competitors_evidence`, `save_prepublish_prompts_evidence`, `save_traffic_evidence`, `save_verified_facts_evidence` |
+| Remove evidence | `remove_asset_document_evidence`, `remove_citation_review_evidence`, `remove_impact_target_evidence`, `remove_keyword_dataset_evidence`, `remove_passage_document_evidence`, `remove_prepublish_snapshot_evidence` |
+| Manage draft artifacts or a connection | `claim_draft_artifact`, `record_draft_artifact`, `refresh_bing_connection` |
+
+## Documentation and data tools
+
+The account catalog contains 4 documentation tools and 57 data tools. Your plan, role and permissions determine which data tools you can use.
 
 | Tool | Purpose | Required arguments |
 | --- | --- | --- |
@@ -68,7 +99,7 @@ The catalog contains 4 documentation tools, 57 data tools and up to 115 write to
 
 ## Write tools
 
-Keys with write permissions also see up to 115 write tools. Every write tool needs `confirm`. Send `confirm: false` first: the reply describes the target, the fields and, for paid work, the cost, and nothing changes. Send the same fields with `confirm: true` to apply the change. Give each change an `idempotency_key` so a retry is never applied twice. Tools marked destructive archive, cancel, delete, revoke or replace something.
+Keys with write permissions can use up to 115 account write tools. OAuth connections can use up to 83. Each account write tool needs `confirm`. Send `confirm: false` first: the reply describes the target, the fields and, for paid work, the cost, and nothing changes. Send the same fields with `confirm: true` to apply the change. Give each change an `idempotency_key` so a retry is never applied twice. Tools marked destructive archive, cancel, delete, revoke or replace something.
 
 | Tool | What it does | Required fields | Spends credits | Destructive |
 | --- | --- | --- | --- | --- |
