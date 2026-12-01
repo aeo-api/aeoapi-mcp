@@ -4,7 +4,7 @@ Use `tools/list` to see the tools on your connection, their required fields and 
 
 ## Free public audit
 
-Without an account or key, you see exactly these two tools. Both are also available with OAuth or an API key. They use no account credits.
+Connect to `https://api.aeoapi.dev/mcp/public` without an account or key to see these two tools. Both are also available with OAuth or an API key. They use no account credits.
 
 | Tool | Required fields | What you get |
 | --- | --- | --- |

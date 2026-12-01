@@ -16,11 +16,15 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "For API key access, enter Bearer followed by a space and your key. Omit this header for a free public audit.",
+          "description": "For API key access, enter Bearer followed by a space and your key. For OAuth, sign in through your client.",
           "isRequired": false,
           "isSecret": true
         }
       ]
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://api.aeoapi.dev/mcp/public"
     }
   ]
 }

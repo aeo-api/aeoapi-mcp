@@ -28,13 +28,13 @@ The hosted Model Context Protocol (MCP) server gives every client 2 free public 
 
 ## Find the server
 
-Connect to `https://api.aeoapi.dev/mcp` using Streamable HTTP. Choose how to connect based on what you want to do.
+Choose your Streamable HTTP address and authentication settings below.
 
 | Access | How to connect |
 | --- | --- |
-| Free public audit | Enter the URL and leave authentication off. You can use `start_public_audit` and `get_public_audit` without an account or key. |
-| Account with OAuth | In a client such as ChatGPT or Claude, add the URL and choose OAuth. Your client opens the AEO API sign-in page. Sign in, review the permissions and choose **Allow**. |
-| Account with an API key | Set `Authorization: Bearer <key>` in your client’s local settings. For the key examples that use an environment variable, make `AEO_API_KEY` available to the client. |
+| Free public audit | Enter `https://api.aeoapi.dev/mcp/public` and leave authentication off. You can use `start_public_audit` and `get_public_audit` without an account or key. |
+| Account with OAuth | In a client such as ChatGPT or Claude, add `https://api.aeoapi.dev/mcp` and choose OAuth. Your client opens the AEO API sign-in page. Sign in, review the permissions and choose **Allow**. |
+| Account with an API key | Use `https://api.aeoapi.dev/mcp` and set `Authorization: Bearer <key>` in your client’s local settings. For the key examples that use an environment variable, make `AEO_API_KEY` available to the client. |
 
 For account tools, use an activated Analyzer or Optimizer account with hosted MCP access. OAuth gives you the same tools as a key with the same permissions except for the 32 tools listed under [OAuth connections](TOOLS.md#oauth-connections). These include tools that delete, archive, cancel or revoke, create report share links, import data or change many records at once.
 
@@ -67,7 +67,7 @@ In a client that uses `.mcp.json`, this entry connects without a key.
   "mcpServers": {
     "aeoapi": {
       "type": "http",
-      "url": "https://api.aeoapi.dev/mcp"
+      "url": "https://api.aeoapi.dev/mcp/public"
     }
   }
 }
@@ -109,7 +109,7 @@ Merge this entry into the project’s `.mcp.json`. Claude Code reads the header 
 
 ### Claude Desktop
 
-Add the hosted URL as a custom connector and choose OAuth for account access. Sign in to AEO API and choose **Allow**.
+Add `https://api.aeoapi.dev/mcp` as a custom connector and choose OAuth for account access. Sign in to AEO API and choose **Allow**.
 
 ### Cursor
 
@@ -147,7 +147,7 @@ Add this server to your MCP configuration. Start VS Code with access to `AEO_API
 
 ### Any other client
 
-Select Streamable HTTP and enter the hosted URL. Leave authentication off for a free audit, or use OAuth or a Bearer key for account tools. List the tools to see what your connection can use.
+Select Streamable HTTP. Use `https://api.aeoapi.dev/mcp/public` without authentication for a free audit. For account tools, use `https://api.aeoapi.dev/mcp` with OAuth or a Bearer key. List the tools to see what your connection can use.
 
 ## Rate limits
 
