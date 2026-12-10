@@ -1,0 +1,22 @@
+{
+  "name": "aeoapi",
+  "displayName": "AEO API",
+  "description": "Track brand mentions and citations in AI search, compare competitors and use site audits to decide which pages to improve",
+  "shortDescription": "AI search visibility and optimization",
+  "homepage": "https://aeoapi.dev",
+  "repository": "https://github.com/aeo-api/aeoapi-mcp",
+  "logo": "logo.svg",
+  "keywords": [
+    "Analytics",
+    "Marketing",
+    "Developer Tools"
+  ],
+  "mcpServers": {
+    "aeoapi-public": {
+      "url": "https://api.aeoapi.dev/mcp/public"
+    },
+    "aeoapi": {
+      "url": "https://api.aeoapi.dev/mcp"
+    }
+  }
+}
